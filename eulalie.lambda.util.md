@@ -60,7 +60,7 @@ all of these functions available.
  {:role "arn:aws:iam::151963828411:role/lambda_basic_execution"
   :description ""
   :code-size 753828
-  :function-arn "arn:aws:lambda:us-east-1:151963828411:function:dog-bark:HEAD"
+  :function-arn "arn:aws:lambda:...:dog-bark:HEAD"
   :last-modified "2015-07-04T17:13:25.476+0000"
   :runtime "nodejs"
   :memory-size 128,

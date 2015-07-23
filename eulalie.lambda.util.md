@@ -9,8 +9,8 @@ all of these functions available.
 (invoke! creds fn-name type payload & [{:keys [client-context log-type}]])
 ```
 
-- Returns a channel containing a single variant `[:ok edn]` or `[:error {:keys [type message]}]`
- - This technique is specifically for communicating application-level error conditions.  In the event of service-level errors (invalid function name, etc.), the channel will contain an `ex-info` object - i.e. an Exception/Error, with an associated map having `:type` & `:message` keys.
+- Returns a channel containing a single variant `[:ok result]` or `[:error {:keys [type message]}]`
+ - This applies only to application-level error conditions.  In the event of service-level errors (invalid function name, etc.), the channel will contain an `ex-info` object - i.e. an Exception/Error, with an associated map having `:type` & `:message` keys.
 - `type` is one of `:event`, `:request-response` or `:dry-run`
 - `payload` & `client-context` are arbitrary EDN, which'll be transformed into JSON
 - `log-type` one of `:none`, `:tail`
@@ -33,9 +33,9 @@ all of these functions available.
 # request!
 
 ```clojure
-(invoke! creds fn-name payload & [{:keys [client-context log-type}]])
+(request! creds fn-name payload & [{:keys [client-context log-type}]])
 ```
- - Identical to `invoke!`, but assumes an invocation type of `:request-response`
+- Identical to `invoke!`, but assumes an invocation type of `:request-response`
 
 ## Example
 

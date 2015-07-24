@@ -24,8 +24,8 @@ which refers either to an IAM role, or a root account.
 
 ## Notes
 
- - As per the [AWS SDK](http://aws.amazon.com/sdk-for-java/), in the absence of
-`:region`, the default region for the given service will be used.  In general,
+ - As per the [AWS SDK](http://aws.amazon.com/sdk-for-java/), if
+`:region` isn't supplied, the default region for the given service will be used.  In general,
 this is `:us-east-1`.
  - If `:endpoint` is absent, it'll revert to the default endpoint for the service
 and region.

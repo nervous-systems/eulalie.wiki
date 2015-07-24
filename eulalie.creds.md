@@ -30,6 +30,8 @@ this is `:us-east-1`.
  - If `:endpoint` is absent, it'll revert to the default endpoint for the service
 and region.
 
+# Functions
+
 # env
 
 ```clojure

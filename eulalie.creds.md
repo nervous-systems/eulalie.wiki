@@ -1,16 +1,33 @@
-Eulalie functions which communicate with remote services generally accept a
-`creds` argument, having keys `:access-key`, `:secret-key`, and, optionally
-`:token`, `:region` & `:endpoint`.
+The functions in Eulalie which communicate with remote services generally accept
+a `creds` argument, having keys `:access-key`, `:secret-key`, and, optionally
+`:token`, `:region` & `:endpoint`.  Unastonishingly, this is named `:creds` in
+the lower-level request maps.
+
+This namespace contains utility functions for retrieving credentials via the
+environment, and via instance metadata (when running on EC2)
+
+## IAM Roles / Instance Roles
+
+Unless given explicit credentials, and in the absence of environment variables,
+the offical AWS SDK retrieves the default IAM role that's associated with the
+current EC2 instance, and hands this off to AWS when making requests.
+
+What may be non-obvious is the means by which the intention to use a particular
+IAM role is communicated to AWS at the service level: via credentials which look a
+lot like root account credentials, with the exception of carrying a token and
+expiry.
+
+Whenever talking about _credentials_ (or `creds`), eulalie doesn't mean
+root (i.e. undelimited) account credentials specifically - rather a map of data
+which refers either to an IAM role, or a root account.
+
+## Notes
 
  - As per the [AWS SDK](http://aws.amazon.com/sdk-for-java/), in the absence of
 `:region`, the default region for the given service will be used.  In general,
 this is `:us-east-1`.
  - If `:endpoint` is absent, it'll revert to the default endpoint for the service
 and region.
-
-This namespace contains utility functions for retrieving credentials via the
-environment, and via instance metadata (when running on EC2)
-
 
 # env
 

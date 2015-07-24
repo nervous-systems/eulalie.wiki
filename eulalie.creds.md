@@ -30,18 +30,17 @@ this is `:us-east-1`.
  - If `:endpoint` is absent, it'll revert to the default endpoint for the service
 and region.
 
-# `env`
+# env
 
 ```clojure
 (env)
 ```
 
- - Constructs a credentials map by reading the `AWS_SESSION_TOKEN`,
-`AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` environment variables
- - Useful when running on Lambda
+ - Constructs a credentials map by reading the, `AWS_ACCESS_KEY_ID` and
+`AWS_SECRET_ACCESS_KEY` environment variables, as well as  `AWS_SESSION_TOKEN`, if set.
+ - Useful when running on Lambda, or setting env vars by convention
 
-
-# `iam`
+# iam
 
 ```clojure
 (iam)

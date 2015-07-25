@@ -13,10 +13,9 @@ Unless given explicit credentials, and in the absence of environment variables,
 the offical AWS SDK retrieves the default IAM role that's associated with the
 current EC2 instance, and hands this off to AWS when making requests.
 
-What may be non-obvious is the means by which the intention to use a particular
-IAM role is communicated to AWS at the service level: via credentials which look a
-lot like root account credentials, with the exception of carrying a token and
-expiry.
+What may be non-obvious is the means by which the client communications its
+intention to use a particular IAM role: via credentials which look a lot like
+root account credentials, with the exception of carrying a token and expiry.
 
 Whenever talking about _credentials_ (or `creds`), eulalie doesn't mean
 root (i.e. undelimited) account credentials specifically - rather a map of data
@@ -48,5 +47,5 @@ and region.
 ```
 
  - Returns a credentials map which will be resolved (at request time) into the current instance credentials for the given IAM role (or the default role, if no argument is provided)
- - Credentials will be cached until expiry
+ - Credentials will be cached until expiry, and then re-fetched
  - To immediately resolve the credentials prior to your application's initial service request, use `eulalie.creds/refresh!`

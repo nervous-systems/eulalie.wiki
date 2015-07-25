@@ -1,7 +1,7 @@
 The functions in Eulalie which communicate with remote services generally accept
 a `creds` argument.  `creds` is always a map containing `:access-key` &
 `:secret-key`, and, optionally `:token`, `:region` & `:endpoint`.
-Unastonishingly this is argument is named `:creds` in the lower-level request
+Unastonishingly, this is argument is named `:creds` in the lower-level request
 maps.
 
 This namespace contains utility functions for retrieving credentials via the

@@ -6,7 +6,9 @@ all of these functions available.
 # [invoke!](docs.aws.amazon.com/lambda/latest/dg/API_Invoke.html)
 
 ```clojure
-(invoke! creds fn-name type payload & [{:keys [client-context log-type}]])
+(invoke! creds fn-name type payload
+  & [{:keys [client-context log-type]}
+     {:keys [chan close?] :or {close? true}}])
 ```
 
 - Returns a channel containing a single variant `[:ok result]` or `[:error {:keys [type message]}]`
@@ -33,7 +35,9 @@ all of these functions available.
 # request!
 
 ```clojure
-(request! creds fn-name payload & [{:keys [client-context log-type}]])
+(request! creds fn-name payload
+  & [{:keys [client-context log-type}}
+     {:keys [chan close?] :or {close? true}}])
 ```
 - Identical to `invoke!`, but assumes an invocation type of `:request-response`
 
@@ -48,7 +52,7 @@ all of these functions available.
 # [get-function!](http://docs.aws.amazon.com/lambda/latest/dg/API_GetFunction.html)
 
 ```clojure
-(get-function! creds fn-name)
+(get-function! creds fn-name & [{:keys [chan close?] or {close? true}}])
 ```
 
 ### Example Response

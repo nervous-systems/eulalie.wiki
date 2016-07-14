@@ -7,7 +7,7 @@ all of these functions available.
 
 ```clojure
 (invoke! creds fn-name type payload
-  & [{:keys [client-context log-type]}
+  & [{:keys [client-context log-type qualifier]}
      {:keys [chan close?] :or {close? true}}])
 ```
 
@@ -15,6 +15,7 @@ all of these functions available.
  - This applies only to application-level error conditions.  In the event of service-level errors (invalid function name, etc.), the channel will contain an `ex-info` object - i.e. an Exception/Error, with an associated map having `:type` & `:message` keys.
 - `type` is one of `:event`, `:request-response` or `:dry-run`
 - `payload` & `client-context` are arbitrary EDN, which'll be transformed into JSON
+- Optional `:qualifier` identifies function version or alias
 - `log-type` one of `:none`, `:tail`
  - If `:tail`, the variant will have a metadata key `:log-result`
 
@@ -36,7 +37,7 @@ all of these functions available.
 
 ```clojure
 (request! creds fn-name payload
-  & [{:keys [client-context log-type}}
+  & [{:keys [client-context log-type qualifier]}
      {:keys [chan close?] :or {close? true}}])
 ```
 - Identical to `invoke!`, but assumes an invocation type of `:request-response`
